@@ -5,6 +5,7 @@
   "description": "",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
+    "format": "pnpm exec prettier --write .",
     "prepare": "husky"
   },
   "keywords": [],

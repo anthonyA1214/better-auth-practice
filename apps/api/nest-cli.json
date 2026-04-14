@@ -3,6 +3,10 @@
   "collection": "@nestjs/schematics",
   "sourceRoot": "src",
   "compilerOptions": {
+    "builder": "swc",
+    "typeCheck": true,
+    "assets": ["**/*.hbs"],
+    "watchAssets": true,
     "deleteOutDir": true
   }
 }
