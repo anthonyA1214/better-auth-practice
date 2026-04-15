@@ -6,6 +6,8 @@ import { auth } from './auth';
 import { DrizzleModule } from './drizzle/drizzle.module';
 import { ConfigModule } from '@nestjs/config';
 import { LoggerModule } from 'nestjs-pino';
+import { AuthDocsModule } from './auth/auth-docs.module';
+import { UsersModule } from './users/users.module';
 
 @Module({
   imports: [
@@ -14,8 +16,7 @@ import { LoggerModule } from 'nestjs-pino';
     }),
     LoggerModule.forRoot({
       pinoHttp: {
-        // eslint-disable-next-line @typescript-eslint/no-unused-vars
-        customProps: (req, res) => ({
+        customProps: (_req, _res) => ({
           context: 'HTTP',
         }),
         transport: {
@@ -36,6 +37,8 @@ import { LoggerModule } from 'nestjs-pino';
       },
     }),
     DrizzleModule,
+    AuthDocsModule,
+    UsersModule,
   ],
   controllers: [AppController],
   providers: [AppService],

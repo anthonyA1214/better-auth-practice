@@ -6,6 +6,7 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "format": "pnpm exec prettier --write .",
+    "generate": "orval --config orval.config.ts",
     "prepare": "husky"
   },
   "keywords": [],
@@ -17,6 +18,7 @@
     "@commitlint/config-conventional": "20.5.0",
     "husky": "^9.1.7",
     "lint-staged": "16.4.0",
+    "orval": "8.7.0",
     "prettier": "3.8.2"
   }
 }
