@@ -3,10 +3,9 @@ import { AuthModule as BetterAuthModule } from '@thallesp/nestjs-better-auth';
 import { betterAuth } from 'better-auth';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import * as schema from '../drizzle/schemas';
-import { db } from 'src/utils/db';
 import { MailerService } from 'src/mailer/mailer.service';
 import { MailerModule } from 'src/mailer/mailer.module';
-import { AuthController } from './auth.controller';
+import { db } from 'src/drizzle/db';
 
 @Module({
   imports: [
@@ -18,7 +17,7 @@ import { AuthController } from './auth.controller';
         auth: betterAuth({
           database: drizzleAdapter(db, {
             provider: 'pg', // or "mysql", "sqlite"
-            schema: schema,
+            schema,
           }),
           trustedOrigins: ['http://localhost:3000'],
           emailAndPassword: {
@@ -28,7 +27,7 @@ import { AuthController } from './auth.controller';
           emailVerification: {
             // eslint-disable-next-line @typescript-eslint/require-await
             sendVerificationEmail: async ({ user, url, token }, request) => {
-              void mailerService.sendVerificationEmail(user.email, token);
+              void mailerService.sendVerificationEmail(user.email, url);
             },
             sendOnSignUp: true,
           },
@@ -42,6 +41,5 @@ import { AuthController } from './auth.controller';
     }),
   ],
   exports: [BetterAuthModule],
-  controllers: [AuthController],
 })
 export class AuthModule {}

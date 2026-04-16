@@ -5,13 +5,15 @@ import { MailerService as NestMailerService } from '@nestjs-modules/mailer';
 export class MailerService {
   constructor(private nestMailerService: NestMailerService) {}
 
-  async sendVerificationEmail(to: string, token: string) {
+  async sendVerificationEmail(to: string, url: string) {
     // dummy send please
     await this.nestMailerService.sendMail({
       to,
       subject: 'Verify your email',
-      template: 'verification-email', // Assuming you have a template named 'verification-email'
-      text: `Please verify your email using this token: ${token}`,
+      template: 'verification-email',
+      context: {
+        url,
+      },
     });
   }
 }
