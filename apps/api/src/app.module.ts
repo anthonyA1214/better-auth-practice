@@ -1,17 +1,18 @@
 import { Module } from '@nestjs/common';
-import { AuthModule } from '@thallesp/nestjs-better-auth';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { auth } from './auth';
 import { DrizzleModule } from './drizzle/drizzle.module';
 import { ConfigModule } from '@nestjs/config';
 import { LoggerModule } from 'nestjs-pino';
-import { AuthDocsModule } from './auth/auth-docs.module';
 import { UsersModule } from './users/users.module';
+import { MailerModule } from './mailer/mailer.module';
+import { validate } from './env.validation';
+import { AuthModule } from './auth/auth.module';
 
 @Module({
   imports: [
     ConfigModule.forRoot({
+      validate,
       isGlobal: true,
     }),
     LoggerModule.forRoot({
@@ -28,17 +29,10 @@ import { UsersModule } from './users/users.module';
         },
       },
     }),
-    AuthModule.forRoot({
-      auth,
-      bodyParser: {
-        json: { limit: '2mb' },
-        urlencoded: { limit: '2mb', extended: true },
-        rawBody: true,
-      },
-    }),
+    AuthModule,
     DrizzleModule,
-    AuthDocsModule,
     UsersModule,
+    MailerModule,
   ],
   controllers: [AppController],
   providers: [AppService],

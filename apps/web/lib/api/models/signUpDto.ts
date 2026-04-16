@@ -7,14 +7,14 @@
 
 export interface SignUpDto {
   /**
-     * @minLength 1
-     * @maxLength 50
-     */
+   * @minLength 1
+   * @maxLength 50
+   */
   firstName: string;
   /**
-     * @minLength 1
-     * @maxLength 50
-     */
+   * @minLength 1
+   * @maxLength 50
+   */
   lastName: string;
   email: string;
   /** @minLength 8 */

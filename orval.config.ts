@@ -15,7 +15,10 @@ export default defineConfig({
       },
     },
     input: {
-      target: 'http://localhost:4000/api-json',
+      target: './apps/api/swagger.json',
+      filters: {
+        tags: [''],
+      },
     },
   },
 
@@ -27,7 +30,10 @@ export default defineConfig({
       fileExtension: '.zod.ts',
     },
     input: {
-      target: 'http://localhost:4000/api-json',
+      target: './apps/api/swagger.json',
+      filters: {
+        tags: ['auth'],
+      },
     },
   },
 
@@ -45,9 +51,9 @@ export default defineConfig({
       },
     },
     input: {
-      target: 'http://localhost:4000/api-json',
+      target: './apps/api/swagger.json',
       filters: {
-        tags: ['auth'],
+        tags: [''],
       },
     },
   },
@@ -60,7 +66,7 @@ export default defineConfig({
       fileExtension: '.zod.ts',
     },
     input: {
-      target: 'http://localhost:4000/api-json',
+      target: './apps/api/swagger.json',
       filters: {
         tags: ['auth'],
       },

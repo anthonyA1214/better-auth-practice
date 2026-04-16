@@ -18,3 +18,10 @@ export const SignUpBody = zod.object({
   email: zod.string().email(),
   password: zod.string().min(signUpBodyPasswordMin),
 });
+
+export const signInBodyPasswordMin = 8;
+
+export const SignInBody = zod.object({
+  email: zod.string().email(),
+  password: zod.string().min(signInBodyPasswordMin),
+});

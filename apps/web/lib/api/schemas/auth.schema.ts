@@ -1,8 +1,9 @@
 import { z } from 'zod';
-import { SignUpBody } from '../endpoints/auth/auth.zod';
+import { SignUpBody, SignInBody } from '../endpoints/auth/auth.zod';
 
 export const signUpSchema = SignUpBody.extend({
-  firstName: SignUpBody.shape.firstName
+  firstName: z
+    .string()
     .refine((val) => val.length > 0, {
       message: 'First name is required.',
       abort: true,
@@ -11,7 +12,8 @@ export const signUpSchema = SignUpBody.extend({
       message: 'First name must be at most 50 characters.',
       abort: true,
     }),
-  lastName: SignUpBody.shape.lastName
+  lastName: z
+    .string()
     .refine((val) => val.length > 0, {
       message: 'Last name is required.',
       abort: true,
@@ -20,8 +22,9 @@ export const signUpSchema = SignUpBody.extend({
       message: 'Last name must be at most 50 characters.',
       abort: true,
     }),
-  email: z.email('please enter a valid email address.'),
-  password: SignUpBody.shape.password
+  email: z.email('Please enter a valid email address.'),
+  password: z
+    .string()
     .refine((val) => val.length >= 8, {
       message: 'Password must be at least 8 characters.',
       abort: true,
@@ -42,11 +45,34 @@ export const signUpSchema = SignUpBody.extend({
       message: 'Password must contain at least one special character.',
       abort: true,
     }),
-  confirmPassword: z.string().refine((val) => val.length >= 8, {
-    message: 'Confirm password must be at least 8 characters.',
+  confirmPassword: z.string(),
+})
+  .refine(
+    (data) => {
+      return data.confirmPassword.length > 0;
+    },
+    {
+      error: 'Confirm password is required.',
+      path: ['confirmPassword'],
+    },
+  )
+  .refine(
+    (data) => {
+      if (!data.confirmPassword) return true; // skip if empty
+      return data.password === data.confirmPassword;
+    },
+    {
+      error: 'Passwords do not match.',
+      path: ['confirmPassword'],
+    },
+  );
+
+export type SignUpDto = z.infer<typeof signUpSchema>;
+
+export const signInSchema = SignInBody.extend({
+  email: z.email('Please enter a valid email address.'),
+  password: z.string().refine((val) => val.length > 0, {
+    message: 'Password is required.',
     abort: true,
   }),
-}).refine((data) => data.password === data.confirmPassword, {
-  message: 'Passwords do not match.',
-  path: ['confirmPassword'],
 });

@@ -6,8 +6,15 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "format": "pnpm exec prettier --write .",
-    "generate": "orval --config orval.config.ts",
-    "prepare": "husky"
+    "generate": "pnpm --filter api generate:swagger && orval --config orval.config.ts",
+    "db:generate": "pnpm --filter api db:generate",
+    "db:migrate": "pnpm --filter api db:migrate",
+    "db:studio": "pnpm --filter api db:studio",
+    "prepare": "husky",
+    "db:up": "docker compose up postgres -d",
+    "db:down": "docker compose down postgres",
+    "mailpit:up": "docker compose up mailpit -d",
+    "mailpit:down": "docker compose down mailpit"
   },
   "keywords": [],
   "author": "",
